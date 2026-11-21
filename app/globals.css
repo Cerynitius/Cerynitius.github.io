@@ -202,6 +202,8 @@ main[data-lang="zh"] .hero h1 .name { font-size: .5em; letter-spacing: .02em; }
 .club .statement { color: var(--black); font-size: clamp(30px, 4vw, 56px); letter-spacing: -.03em; line-height: 1.08; }
 .club-intro { color: rgba(0, 0, 0, .75); font-size: 15px; line-height: 1.75; }
 .club-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: stretch; }
+/* odd card count: the last card takes the full row instead of leaving a hole */
+.club-cards > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 .club-cards .interview { margin-bottom: 0; height: 100%; }
 .club-cards .services { grid-template-columns: 1fr; height: 100%; }
 .club-cards .service { height: 100%; }

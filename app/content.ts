@@ -337,7 +337,7 @@ export const projects: Project[] = [
   },
 ];
 
-export type Service = { name: Bi; url: string; href?: string; text: Bi; points: { zh: string[]; en: string[] }; tags: string[]; inviteOnly?: boolean };
+export type Service = { name: Bi; url: string; href?: string; label?: string; text: Bi; points: { zh: string[]; en: string[] }; tags: string[]; inviteOnly?: boolean };
 
 export const interview = {
   href: "https://www.bilibili.com/video/BV12hhG6bEJw/",
@@ -345,6 +345,21 @@ export const interview = {
 };
 
 export const services: Service[] = [
+  {
+    name: { zh: "Free Chat", en: "Free Chat" },
+    url: "freechat",
+    href: "https://ruixiuzhang.com/freechat/",
+    label: "OPEN ACCESS",
+    text: {
+      zh: "打开网页就能和 DeepSeek-V4-Flash 对话，模型跑在我们自己的 PRO 6000 + PRO 5000 上。不用注册，聊天记录只存在你自己的浏览器里。",
+      en: "Chat with DeepSeek-V4-Flash right in the browser, served from our own PRO 6000 + PRO 5000. No sign-up; your conversations stay in your own browser.",
+    },
+    points: {
+      zh: ["思考过程、代码高亮、公式，能搜网页、读网页", "会话本地保存，可搜索，可导出 Markdown / JSON 备份", "免费开放，每个 IP 同时一路生成"],
+      en: ["Visible reasoning, code highlighting, math; it can search and read the web", "Conversations kept locally, searchable, exportable as Markdown or a JSON backup", "Free and open, one running generation per IP"],
+    },
+    tags: ["DeepSeek-V4", "Chat", "Free"],
+  },
   {
     name: { zh: "GPU Share", en: "GPU Share" },
     url: "internal",

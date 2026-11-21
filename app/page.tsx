@@ -360,7 +360,7 @@ export default function Home() {
             {services.map((s) => {
               const body = (
                 <>
-                  <div className="cc-top mono"><span>PARTNERS</span><span className="live"><i />{s.inviteOnly ? t.inviteOnly : t.online}</span></div>
+                  <div className="cc-top mono"><span>{s.label ?? "PARTNERS"}</span><span className="live"><i />{s.inviteOnly ? t.inviteOnly : t.online}</span></div>
                   <h3>{s.name[lang]}</h3>
                   <p>{s.text[lang]}</p>
                   <ul className="cc-points">{s.points[lang].map((x) => <li key={x}>{x}</li>)}</ul>
