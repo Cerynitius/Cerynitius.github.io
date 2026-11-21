@@ -318,6 +318,9 @@ a.crow:hover strong { color: var(--green); }
   .cards .card h3 { font-size: 19px; }
   .cards .card p { font-size: 13.5px; line-height: 1.65; }
 }
+@media (min-width: 1200px) and (max-width: 1439px) {
+.cards .card h3 { font-size: 17.5px; }
+}
 
 /* ── responsive ── */
 @media (max-width: 1080px) {

@@ -248,8 +248,30 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "01",
+    slug: "heterogeneous-inference-dsv4",
+    name: "hetero-inference-dsv4",
+    text: {
+      zh: "DeepSeek-V4-Flash 跑在 PRO 6000 + PRO 5000 上：跨卡专家并行，2M token KV 池全在显存，两路 1M 上下文同时跑。单流解码 102 tok/s。",
+      en: "DeepSeek-V4-Flash across a PRO 6000 + PRO 5000: expert parallelism over unequal cards, a 2M-token KV pool fully in VRAM, two 1M-token contexts at once. 102 tok/s single-stream decode.",
+    },
+    stack: ["FreeToken", "CUDA", "MoE"],
+    href: "https://github.com/Cerynitius/heterogeneous-inference-dsv4",
+  },
+  {
+    id: "02",
+    slug: "vllm-inference-qwen38-flash",
+    name: "vllm-inference-qwen38-flash",
+    text: {
+      zh: "Qwen3.8-Flash-Next NVFP4 单卡 PRO 6000：投机解码、sm_120a 手写算子、延迟感知 prefill 调度。单流代码 419 tok/s，32 并发 1244 tok/s。",
+      en: "Qwen3.8-Flash-Next NVFP4 on one PRO 6000: speculative decoding, sm_120a kernels, latency-aware prefill scheduling. 419 tok/s single-stream on code, 1244 tok/s at 32 concurrent.",
+    },
+    stack: ["vLLM", "CUDA", "NVFP4"],
+    href: "https://github.com/Cerynitius/vllm-inference-qwen38-flash",
+  },
+  {
+    id: "03",
     slug: "heterogeneous-inference-qwen27b",
-    name: "heterogeneous-inference",
+    name: "hetero-inference-qwen27b",
     text: {
       zh: "Qwen3.8-27B NVFP4 跑在 PRO 6000 + PRO 5000 两张不同的卡上：手写算子、延迟感知调度。PRO 6000 单流 236 tok/s。",
       en: "Qwen3.8-27B NVFP4 on two different cards, PRO 6000 + PRO 5000: custom kernels, latency-aware scheduling. 236 tok/s single-stream on the PRO 6000.",
@@ -258,7 +280,18 @@ export const projects: Project[] = [
     href: "https://github.com/Cerynitius/heterogeneous-inference-qwen27b",
   },
   {
-    id: "02",
+    id: "04",
+    slug: "mlx-inference-qwen38-flash",
+    name: "mlx-inference-qwen38-flash",
+    text: {
+      zh: "Qwen3.8-Flash-Next 的 Apple Silicon MLX 引擎：Metal 算子、MTP 投机解码、256K 上下文、多模态。M4 Max 解码约 81 tok/s，约为原移植的两倍。",
+      en: "An MLX engine for Qwen3.8-Flash-Next on Apple Silicon: Metal kernels, MTP decoding, 256K context, multimodal. ~81 tok/s decode on an M4 Max, about twice the port it started from.",
+    },
+    stack: ["MLX", "Metal", "MTP"],
+    href: "https://github.com/Cerynitius/mlx-inference-qwen38-flash",
+  },
+  {
+    id: "05",
     slug: "sm120-lowlat-gemm",
     name: "sm120-lowlat-gemm",
     text: {
@@ -269,7 +302,7 @@ export const projects: Project[] = [
     href: "https://github.com/Cerynitius/sm120-lowlat-gemm",
   },
   {
-    id: "03",
+    id: "06",
     slug: "freetoken-ox-boost",
     name: "freetoken-ox-boost",
     text: {
@@ -280,18 +313,18 @@ export const projects: Project[] = [
     href: "https://github.com/Cerynitius/freetoken-ox-boost",
   },
   {
-    id: "04",
-    slug: "endless-labyrinth",
-    name: "endless-labyrinth",
+    id: "07",
+    slug: "3dgen",
+    name: "3dgen",
     text: {
-      zh: "基于 3D Gaussian Splatting 的程序化无限环境，目标是开放世界游戏。",
-      en: "A procedurally generated infinite world on 3D Gaussian Splatting, toward an open-world game.",
+      zh: "边走边生成的无限街道小镇，给轻度认知障碍老人做路线训练：Qwen-Image 生成街景，3DGS 渲染，FastFix3D 实时修复，960×540 下 21–22 fps。",
+      en: "An endless street town generated as you walk, for route practice by older adults with mild cognitive impairment: Qwen-Image streetscapes, 3DGS rendering, live FastFix3D repair, 21–22 fps at 960×540.",
     },
-    stack: ["3DGS", "WebGL", "Procedural"],
-    href: "https://github.com/Cerynitius/endless-labyrinth",
+    stack: ["3DGS", "Image Gen", "WebGL"],
+    href: "https://github.com/Cerynitius/3dgen",
   },
   {
-    id: "05",
+    id: "08",
     slug: "recurrent-transformer",
     name: "recurrent-transformer-0.1b",
     text: {
@@ -300,40 +333,6 @@ export const projects: Project[] = [
     },
     stack: ["PyTorch", "ACT"],
     href: "https://huggingface.co/Hippocrene/recurrent-transformer-0.1b-e0.4b",
-    kind: "model",
-  },
-  {
-    id: "06",
-    slug: "tree-of-thought",
-    name: "Tree_Of_Thought",
-    text: {
-      zh: "Tree of Thoughts 推理范式的实现与实验。",
-      en: "An implementation of, and experiments on, Tree of Thoughts reasoning.",
-    },
-    stack: ["Python", "LLM", "Search"],
-    href: "https://github.com/Cerynitius/Tree_Of_Thought",
-  },
-  {
-    id: "07",
-    slug: "agent-team",
-    name: "agent_team",
-    text: {
-      zh: "目标是实现基本功能的简约 multi-agent team。",
-      en: "A minimal multi-agent team that gets the basics working.",
-    },
-    stack: ["Python", "Multi-agent"],
-    href: "https://github.com/Cerynitius/agent_team",
-  },
-  {
-    id: "08",
-    slug: "minillm",
-    name: "MiniLLM-0.1B",
-    text: {
-      zh: "从零训练的 0.1B 参数小语言模型。",
-      en: "A 0.1B-parameter language model trained from scratch.",
-    },
-    stack: ["PyTorch", "Pretraining"],
-    href: "https://huggingface.co/Hippocrene/MiniLLM-0.1B",
     kind: "model",
   },
 ];
