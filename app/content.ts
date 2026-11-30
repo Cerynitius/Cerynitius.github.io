@@ -379,5 +379,5 @@ export const services: Service[] = [
 export const friendLinks = [
   { name: "Diankun Gao", href: "https://github.com/ChromiteCr" },
   { name: "Zhiwei Li", href: "https://github.com/lzwjava" },
-
+  { name: "Alumin-Hydro", href: "https://github.com/Alumin-Hydro" },
 ];
