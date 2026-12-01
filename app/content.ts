@@ -65,7 +65,7 @@ export const ui = {
     aboutClosing: "从独立开发到开源贡献，这些项目记录了我从应用层到研究层的完整路径。",
     stats: [
       { value: "96", unit: "GB", label: "自维护显存" },
-      { value: "36.7", unit: "tok/s", label: "GLM-5.3-Flash · 单卡" },
+      { value: "36.7", unit: "tok/s", label: "GLM-5.3-Flash · 单卡单流" },
       { value: "2", unit: "", label: "Hugging Face 模型" },
       { value: "3", unit: "", label: "运行中的服务" },
     ],
@@ -141,7 +141,7 @@ export const ui = {
     aboutClosing: "From solo builds to open-source contributions, these projects trace a path from the application layer down to research.",
     stats: [
       { value: "96", unit: "GB", label: "VRAM, self-hosted" },
-      { value: "36.7", unit: "tok/s", label: "GLM-5.3-Flash · one card" },
+      { value: "36.7", unit: "tok/s", label: "GLM-5.3-Flash · single stream, one card" },
       { value: "2", unit: "", label: "Models on Hugging Face" },
       { value: "3", unit: "", label: "Running services" },
     ],
@@ -214,8 +214,8 @@ export const research: Research[] = [
     id: "04",
     title: { zh: "推理优化", en: "Inference Optimization" },
     text: {
-      zh: "Blackwell 工作站上的大模型推理：先量出瓶颈，再改、融合或手写 sm_120a 算子。Qwen3.8-27B 在 PRO 6000 + PRO 5000 异构双卡上服务，PRO 6000 单流 236 tok/s；GLM-5.3-Flash 单卡 17.8 → 36.7 tok/s。",
-      en: "Large-model inference on Blackwell workstation GPUs: measure the bottleneck, then change, fuse or hand-write sm_120a kernels. Qwen3.8-27B served across a PRO 6000 + PRO 5000 pair, 236 tok/s single-stream on the PRO 6000; GLM-5.3-Flash 17.8 → 36.7 tok/s on one card.",
+      zh: "Blackwell 工作站上的大模型推理：先量出瓶颈，再改、融合或手写 sm_120a 算子。Qwen3.8-27B 在 PRO 6000 + PRO 5000 异构双卡上服务，PRO 6000 单流 236 tok/s；GLM-5.3-Flash 单卡单流 17.8 → 36.7 tok/s。",
+      en: "Large-model inference on Blackwell workstation GPUs: measure the bottleneck, then change, fuse or hand-write sm_120a kernels. Qwen3.8-27B served across a PRO 6000 + PRO 5000 pair, 236 tok/s single-stream on the PRO 6000; GLM-5.3-Flash 17.8 → 36.7 tok/s single-stream on one card.",
     },
     tags: ["vLLM", "CUDA", "Quantization"],
     status: { zh: "持续", en: "Ongoing" },
@@ -284,8 +284,8 @@ export const projects: Project[] = [
     slug: "mlx-inference-qwen38-flash",
     name: "mlx-inference-qwen38-flash",
     text: {
-      zh: "Qwen3.8-Flash-Next 的 Apple Silicon MLX 引擎：Metal 算子、MTP 投机解码、256K 上下文、多模态。M4 Max 解码约 81 tok/s，约为原移植的两倍。",
-      en: "An MLX engine for Qwen3.8-Flash-Next on Apple Silicon: Metal kernels, MTP decoding, 256K context, multimodal. ~81 tok/s decode on an M4 Max, about twice the port it started from.",
+      zh: "Qwen3.8-Flash-Next 的 Apple Silicon MLX 引擎：Metal 算子、MTP 投机解码、256K 上下文、多模态。M4 Max 单流解码约 81 tok/s，约为原移植的两倍。",
+      en: "An MLX engine for Qwen3.8-Flash-Next on Apple Silicon: Metal kernels, MTP decoding, 256K context, multimodal. ~81 tok/s single-stream decode on an M4 Max, about twice the port it started from.",
     },
     stack: ["MLX", "Metal", "MTP"],
     href: "https://github.com/Cerynitius/mlx-inference-qwen38-flash",
@@ -306,8 +306,8 @@ export const projects: Project[] = [
     slug: "freetoken-ox-boost",
     name: "freetoken-ox-boost",
     text: {
-      zh: "FreeToken 的 GLM-5.3-Flash 适配与 offload 补丁。单卡 17.8 → 36.7 tok/s。",
-      en: "GLM-5.3-Flash support and offload patches for FreeToken. 17.8 → 36.7 tok/s on one card.",
+      zh: "FreeToken 的 GLM-5.3-Flash 适配与 offload 补丁。单卡单流 17.8 → 36.7 tok/s。",
+      en: "GLM-5.3-Flash support and offload patches for FreeToken. 17.8 → 36.7 tok/s single-stream on one card.",
     },
     stack: ["Python", "CUDA", "Offload"],
     href: "https://github.com/Cerynitius/freetoken-ox-boost",
