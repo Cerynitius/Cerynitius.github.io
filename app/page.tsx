@@ -278,7 +278,7 @@ export default function Home() {
             </div>
             <div className="reveal">
           <aside className="spec" aria-label={t.spec.title}>
-            <div className="spec-head"><span className="mono">{t.spec.title}</span><span className="mono dim">v2026.09</span></div>
+            <div className="spec-head"><span className="mono">{t.spec.title}</span><span className="mono dim">v2026.12</span></div>
             <dl>
               {t.spec.rows.map(([k, v]) => <div key={k}><dt className="mono">{k}</dt><dd>{v}</dd></div>)}
             </dl>

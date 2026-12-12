@@ -42,8 +42,8 @@ export const ui = {
         ["SCHOOL", "SDSZ 国际部"],
         ["CLUB", "炼丹社 · 创始人"],
         ["TRAIN", "PyTorch · Transformers · 原生 FP8 训练 · DPO · RAG"],
-        ["SERVE", "vLLM · FreeToken 手搓适配 · NVFP4 / FP8 / MX 量化 · 异构多卡专家并行 · 投机解码 · 延迟感知调度 · sm_120a 手写算子"],
-        ["MODELS", "Qwen · GLM · DeepSeek · Llama"],
+        ["SERVE", "vLLM · FreeToken 手搓适配 · NVFP4 / FP8 / MX 量化 · W4A8 MoE · 异构多卡专家并行 · 投机解码 · 延迟感知调度 · sm_120a 手写算子"],
+        ["MODELS", "Qwen4 · Qwen3.8 · DeepSeek-V4 · GLM · Llama"],
         ["AGENTS", "多智能体 · FSM · DAG 调度 · MCP · ComfyUI"],
         ["3D / MM", "3D Gaussian Splatting · 3DGS 零样本修复 · 多模态 encoder 对齐"],
         ["WEB", "Next.js · Node.js · Django · FastAPI"],
@@ -118,8 +118,8 @@ export const ui = {
         ["SCHOOL", "SDSZ International"],
         ["CLUB", "Alchemy · Founder"],
         ["TRAIN", "PyTorch · Transformers · native FP8 training · DPO · RAG"],
-        ["SERVE", "vLLM · FreeToken hand-rolled support · NVFP4 / FP8 / MX quant · heterogeneous multi-GPU expert parallel · speculative decoding · latency-aware scheduling · sm_120a kernels"],
-        ["MODELS", "Qwen · GLM · DeepSeek · Llama"],
+        ["SERVE", "vLLM · FreeToken hand-rolled support · NVFP4 / FP8 / MX quant · W4A8 MoE · heterogeneous multi-GPU expert parallel · speculative decoding · latency-aware scheduling · sm_120a kernels"],
+        ["MODELS", "Qwen4 · Qwen3.8 · DeepSeek-V4 · GLM · Llama"],
         ["AGENTS", "Multi-agent · FSM · DAG scheduling · MCP · ComfyUI"],
         ["3D / MM", "3D Gaussian Splatting · zero-shot 3DGS repair · Multimodal encoder alignment"],
         ["WEB", "Next.js · Node.js · Django · FastAPI"],
@@ -214,12 +214,12 @@ export const research: Research[] = [
     id: "04",
     title: { zh: "推理优化", en: "Inference Optimization" },
     text: {
-      zh: "Blackwell 工作站上的大模型推理：先量出瓶颈，再改、融合或手写 sm_120a 算子。Qwen3.8-27B 在 PRO 6000 + PRO 5000 异构双卡上服务，PRO 6000 单流 236 tok/s；GLM-5.3-Flash 单卡单流 17.8 → 36.7 tok/s。",
-      en: "Large-model inference on Blackwell workstation GPUs: measure the bottleneck, then change, fuse or hand-write sm_120a kernels. Qwen3.8-27B served across a PRO 6000 + PRO 5000 pair, 236 tok/s single-stream on the PRO 6000; GLM-5.3-Flash 17.8 → 36.7 tok/s single-stream on one card.",
+      zh: "Blackwell 工作站上的大模型推理：先量出瓶颈，再改、融合或手写 sm_120a 算子。Qwen4-35B-A3B 单卡 PRO 6000：单流 228–504 tok/s（原版 vLLM 159），96 路并发合计 2,360 tok/s，单请求 1M 上下文。",
+      en: "Large-model inference on Blackwell workstation GPUs: measure the bottleneck, then change, fuse or hand-write sm_120a kernels. Qwen4-35B-A3B on one PRO 6000: 228–504 tok/s single-stream against 159 for stock vLLM, 2,360 tok/s aggregate at 96 concurrent, 1M-token requests.",
     },
     tags: ["vLLM", "CUDA", "Quantization"],
     status: { zh: "持续", en: "Ongoing" },
-    href: "https://github.com/Cerynitius/heterogeneous-inference-qwen27b",
+    href: "https://github.com/TruthAI-HQ/vllm-inference-qwen4-35b",
   },
   {
     id: "05",
@@ -248,6 +248,28 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "01",
+    slug: "vllm-inference-qwen4-35b",
+    name: "vllm-inference-qwen4-35b",
+    text: {
+      zh: "Qwen4-35B-A3B NVFP4 跑在 RTX PRO Blackwell 上，每个请求最长 1M 上下文：混合投机解码、sm_120a 手写算子、配置热更新。PRO 6000 单流 228–504 tok/s（原版 vLLM 159），96 路并发合计 2,360 tok/s。",
+      en: "Qwen4-35B-A3B NVFP4 on RTX PRO Blackwell, up to 1M tokens of context per request: hybrid speculative decoding, sm_120a kernels, hot configuration. 228–504 tok/s single-stream on a PRO 6000 (stock vLLM: 159), 2,360 tok/s aggregate at 96 concurrent.",
+    },
+    stack: ["vLLM", "CUDA", "NVFP4"],
+    href: "https://github.com/TruthAI-HQ/vllm-inference-qwen4-35b",
+  },
+  {
+    id: "02",
+    slug: "moe-w4a8-sm120",
+    name: "moe-w4a8-sm120",
+    text: {
+      zh: "Blackwell sm_120 上 NVFP4 MoE 的 W4A8 解码算子，以插件接入 vLLM 0.30，不改 vLLM。权重用检查点自带的 NVFP4，激活用 MXFP8：Qwen4-35B-A3B 单流 181 → 187 tok/s，MoE 输出误差比 W4A4 低 3.4 倍。",
+      en: "A W4A8 decode kernel for NVFP4 MoE on Blackwell sm_120, plugged into vLLM 0.30 without patching it. The checkpoint's own NVFP4 weights with MXFP8 activations: 181 → 187 tok/s single-stream on Qwen4-35B-A3B, and 3.4× lower MoE error than W4A4.",
+    },
+    stack: ["CUDA", "MoE", "vLLM"],
+    href: "https://github.com/Cerynitius/moe-w4a8-sm120",
+  },
+  {
+    id: "03",
     slug: "heterogeneous-inference-dsv4",
     name: "hetero-inference-dsv4",
     text: {
@@ -256,9 +278,8 @@ export const projects: Project[] = [
     },
     stack: ["FreeToken", "CUDA", "MoE"],
     href: "https://github.com/Cerynitius/heterogeneous-inference-dsv4",
-  },
-  {
-    id: "02",
+  },  {
+    id: "04",
     slug: "vllm-inference-qwen38-flash",
     name: "vllm-inference-qwen38-flash",
     text: {
@@ -267,20 +288,8 @@ export const projects: Project[] = [
     },
     stack: ["vLLM", "CUDA", "NVFP4"],
     href: "https://github.com/Cerynitius/vllm-inference-qwen38-flash",
-  },
-  {
-    id: "03",
-    slug: "heterogeneous-inference-qwen27b",
-    name: "hetero-inference-qwen27b",
-    text: {
-      zh: "Qwen3.8-27B NVFP4 跑在 PRO 6000 + PRO 5000 两张不同的卡上：手写算子、延迟感知调度。PRO 6000 单流 236 tok/s。",
-      en: "Qwen3.8-27B NVFP4 on two different cards, PRO 6000 + PRO 5000: custom kernels, latency-aware scheduling. 236 tok/s single-stream on the PRO 6000.",
-    },
-    stack: ["vLLM", "CUDA", "NVFP4"],
-    href: "https://github.com/Cerynitius/heterogeneous-inference-qwen27b",
-  },
-  {
-    id: "04",
+  },  {
+    id: "05",
     slug: "mlx-inference-qwen38-flash",
     name: "mlx-inference-qwen38-flash",
     text: {
@@ -289,9 +298,8 @@ export const projects: Project[] = [
     },
     stack: ["MLX", "Metal", "MTP"],
     href: "https://github.com/Cerynitius/mlx-inference-qwen38-flash",
-  },
-  {
-    id: "05",
+  },  {
+    id: "06",
     slug: "sm120-lowlat-gemm",
     name: "sm120-lowlat-gemm",
     text: {
@@ -300,9 +308,8 @@ export const projects: Project[] = [
     },
     stack: ["CUDA", "PTX", "GEMM"],
     href: "https://github.com/Cerynitius/sm120-lowlat-gemm",
-  },
-  {
-    id: "06",
+  },  {
+    id: "07",
     slug: "freetoken-ox-boost",
     name: "freetoken-ox-boost",
     text: {
@@ -311,9 +318,8 @@ export const projects: Project[] = [
     },
     stack: ["Python", "CUDA", "Offload"],
     href: "https://github.com/Cerynitius/freetoken-ox-boost",
-  },
-  {
-    id: "07",
+  },  {
+    id: "08",
     slug: "3dgen",
     name: "3dgen",
     text: {
@@ -322,20 +328,7 @@ export const projects: Project[] = [
     },
     stack: ["3DGS", "Image Gen", "WebGL"],
     href: "https://github.com/Cerynitius/3dgen",
-  },
-  {
-    id: "08",
-    slug: "recurrent-transformer",
-    name: "recurrent-transformer-0.1b",
-    text: {
-      zh: "110M 参数的 Universal Transformer + ACT，发布在 Hugging Face。",
-      en: "A 110M-parameter Universal Transformer with ACT, on Hugging Face.",
-    },
-    stack: ["PyTorch", "ACT"],
-    href: "https://huggingface.co/Hippocrene/recurrent-transformer-0.1b-e0.4b",
-    kind: "model",
-  },
-];
+  },];
 
 export type Service = { name: Bi; url: string; href?: string; label?: string; text: Bi; points: { zh: string[]; en: string[] }; tags: string[]; inviteOnly?: boolean };
 
