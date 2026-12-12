@@ -367,6 +367,22 @@ export const services: Service[] = [
     tags: ["GPU", "Optimisation", "Partners"],
     inviteOnly: true,
   },
+  {
+    name: { zh: "Surplus", en: "Surplus" },
+    url: "surplusdsz",
+    href: "https://github.com/Cerynitius/surplusdsz",
+    label: "PLATFORM",
+    text: {
+      zh: "把同学手里闲着的机器变成按需开的 GPU 实例，用法参考 AutoDL：选卡、开机、SSH 或 Jupyter 进去，用积分计费。",
+      en: "Turns classmates' idle machines into on-demand GPU instances, AutoDL-style: pick a card, start it, get in over SSH or Jupyter, pay in credits.",
+    },
+    points: {
+      zh: ["任意大小的 GPU 切片：显存和算力份额都可选，一张卡最多 8 人", "定时关机、存成镜像、分享给指定同学", "闲着的 CPU 核和内存借给忙的实例，需要时立刻收回"],
+      en: ["GPU slices of any size: pick memory and compute share, up to 8 tenants per card", "Scheduled stop, save as an image, share with chosen classmates", "Idle CPU cores and memory lent to busy instances, reclaimed on demand"],
+    },
+    tags: ["HAMi", "Docker", "FastAPI"],
+    inviteOnly: true,
+  },
 ];
 
 export const friendLinks = [
